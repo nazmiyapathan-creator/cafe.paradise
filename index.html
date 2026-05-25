@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Paradise – Solapur | Where Taste Meets Luxury</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dark: #8b6914;
+    --black: #0a0804;
+    --deep-brown: #1a1208;
+    --charcoal: #141010;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(201,168,76,0.2);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: #e8d5a0;
+    font-family: 'Montserrat', sans-serif;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* Custom Cursor */
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: screen;
+  }
+  #cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, width 0.3s, height 0.3s;
+  }
+  body:hover #cursor { transform: translate(-50%,-50%); }
+
+  /* Cinematic Loading Screen */
+  #loader {
+    position: fixed; inset: 0;
+    background: var(--black);
+    z-index: 10000;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-text {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    color: var(--gold);
+    letter-spacing: 0.4em;
+    animation: loaderPulse 1.5s ease infinite;
+  }
+  .loader-line {
+    width: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin-top: 1.5rem;
+    animation: loaderLine 2s ease forwards;
+  }
+  @keyframes loaderPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+  @keyframes loaderLine { to { width: 200px } }
+
+  /* Particles */
+  #particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatUp var(--dur) ease infinite var(--delay);
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(100vh) scale(0); }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.2; }
+    100% { opacity: 0; transform: translateY(-20px) scale(1.5); }
+  }
+
+  /* Navbar */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1.2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.5s ease;
+    backdrop-filter: blur(0px);
+  }
+  nav.scrolled {
+    background: rgba(10,8,4,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 0.8rem 4rem;
+  }
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo span { display: block; font-size: 0.55rem; letter-spacing: 0.5em; color: var(--gold-light); opacity: 0.7; margin-top: 2px; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: #c9b078;
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-book {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--black);
+    background: var(--gold);
+    border: none;
+    padding: 0.6rem 1.5rem;
+    cursor: none;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .nav-book:hover { background: var(--gold-light); transform: scale(1.03); }
+
+  /* Hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: none; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 1px; background: var(--gold); transition: all 0.3s; }
+
+  /* Hero */
+  #hero {
+    height: 100vh; min-height: 600px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 60%, rgba(201,168,76,0.08) 0%, transparent 65%),
+      linear-gradient(160deg, #1a1008 0%, #0a0804 40%, #12080a 100%);
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1514190051997-0f6f39ca5cde?w=1800&q=80') center/cover no-repeat;
+    opacity: 0.22;
+    transform: scale(1.05);
+    animation: heroZoom 12s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom { to { transform: scale(1.12); } }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(10,8,4,0.3) 0%, rgba(10,8,4,0.1) 50%, rgba(10,8,4,0.8) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 0 2rem;
+    animation: heroReveal 1.5s ease 2.5s both;
+  }
+  @keyframes heroReveal { from { opacity:0; transform: translateY(40px); } to { opacity:1; transform: translateY(0); } }
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    border: 1px solid var(--glass-border);
+    padding: 0.4rem 1.5rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 1s ease 3s both;
+  }
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.8rem, 8vw, 6.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: #f0e0b0;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 60px rgba(201,168,76,0.3);
+    animation: fadeUp 1s ease 3.2s both;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); display: block; }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-style: italic;
+    color: rgba(201,168,76,0.7);
+    letter-spacing: 0.1em;
+    margin-bottom: 3rem;
+    animation: fadeUp 1s ease 3.4s both;
+  }
+  .hero-btns { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 1s ease 3.6s both; }
+  .btn-primary {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--black);
+    background: var(--gold);
+    border: none;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-secondary {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--gold); 
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+  }
+  .btn-secondary:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    z-index: 2; animation: fadeUp 1s ease 4s both;
+  }
+  .scroll-indicator span { font-size: 0.55rem; letter-spacing: 0.4em; color: rgba(201,168,76,0.5); text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollLine 2s ease infinite; }
+  @keyframes scrollLine { 0%,100%{opacity:0;transform:scaleY(0);transform-origin:top} 50%{opacity:1;transform:scaleY(1)} }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  /* Section Base */
+  section { position: relative; overflow: hidden; }
+  .section-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.6em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 400;
+    color: #f0e0b0;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .gold-divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.5rem auto;
+  }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(.165,.84,.44,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-50px); transition: all 0.8s cubic-bezier(.165,.84,.44,1); }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(50px); transition: all 0.8s cubic-bezier(.165,.84,.44,1); }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* About */
+  #about {
+    padding: 8rem 4rem;
+    background: linear-gradient(135deg, var(--deep-brown) 0%, var(--black) 100%);
+  }
+  .about-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+  }
+  .about-image-wrap {
+    position: relative; aspect-ratio: 3/4;
+    max-height: 600px;
+  }
+  .about-img-main {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.8) contrast(1.1) sepia(0.2);
+  }
+  .about-img-overlay {
+    position: absolute; bottom: -2rem; right: -2rem;
+    width: 55%; aspect-ratio: 1;
+    background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80') center/cover;
+    border: 3px solid var(--deep-brown);
+    filter: sepia(0.3) brightness(0.85);
+  }
+  .about-corner {
+    position: absolute; top: -1rem; left: -1rem;
+    width: 50px; height: 50px;
+    border-top: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+  }
+  .about-text { padding-left: 2rem; }
+  .about-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: rgba(232,213,160,0.75);
+    margin-bottom: 1.5rem;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1.5rem; margin-top: 2.5rem;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 2rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label { font-size: 0.6rem; letter-spacing: 0.2em; color: rgba(201,168,76,0.6); text-transform: uppercase; }
+
+  /* Menu */
+  #menu {
+    padding: 8rem 4rem;
+    background: var(--black);
+  }
+  .menu-header { text-align: center; margin-bottom: 4rem; }
+  .menu-tabs {
+    display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .tab-btn {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    background: none;
+    border: 1px solid transparent;
+    padding: 0.5rem 1.2rem;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    border-color: var(--glass-border);
+    color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+  .menu-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .menu-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: none;
+    position: relative;
+  }
+  .menu-card:hover { transform: translateY(-6px) rotate(0.3deg); box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(201,168,76,0.1); border-color: rgba(201,168,76,0.4); }
+  .menu-card-img {
+    aspect-ratio: 4/3;
+    overflow: hidden; position: relative;
+  }
+  .menu-card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+    filter: sepia(0.2) brightness(0.85);
+  }
+  .menu-card:hover .menu-card-img img { transform: scale(1.1); }
+  .menu-card-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.15) 0%, transparent 70%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .menu-card:hover .menu-card-glow { opacity: 1; }
+  .menu-card-body { padding: 1.2rem 1.5rem 1.5rem; }
+  .menu-card-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: #f0e0b0;
+    margin-bottom: 0.5rem;
+  }
+  .menu-card-desc { font-size: 0.72rem; color: rgba(232,213,160,0.55); line-height: 1.6; margin-bottom: 1rem; }
+  .menu-card-footer { display: flex; justify-content: space-between; align-items: center; }
+  .menu-price { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--gold); }
+  .menu-tag { font-size: 0.55rem; letter-spacing: 0.15em; color: rgba(201,168,76,0.5); text-transform: uppercase; border: 1px solid var(--glass-border); padding: 0.2rem 0.6rem; }
+
+  /* Gallery */
+  #gallery {
+    padding: 8rem 4rem;
+    background: linear-gradient(to bottom, var(--black), var(--deep-brown));
+  }
+  .gallery-header { text-align: center; margin-bottom: 4rem; }
+  .gallery-grid {
+    max-width: 1200px; margin: 0 auto;
+    columns: 3; column-gap: 1rem;
+  }
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    position: relative;
+    cursor: none;
+  }
+  .gallery-item img {
+    width: 100%; display: block;
+    transition: transform 0.6s ease;
+    filter: sepia(0.25) brightness(0.8) contrast(1.1);
+  }
+  .gallery-item:hover img { transform: scale(1.05); filter: sepia(0.1) brightness(0.9); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(10,8,4,0.6);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay span { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; }
+
+  /* Experiences */
+  #experiences {
+    padding: 8rem 4rem;
+    background: var(--black);
+  }
+  .exp-header { text-align: center; margin-bottom: 4rem; }
+  .exp-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.2rem;
+  }
+  .exp-card {
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    transition: all 0.4s ease;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at top, rgba(201,168,76,0.1) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .exp-card:hover::before { opacity: 1; }
+  .exp-card:hover { transform: translateY(-8px); border-color: rgba(201,168,76,0.5); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+  .exp-icon { font-size: 2rem; display: block; margin-bottom: 1rem; }
+  .exp-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+  }
+  .exp-desc { font-size: 0.7rem; color: rgba(232,213,160,0.55); line-height: 1.7; }
+
+  /* Booking */
+  #booking {
+    padding: 8rem 4rem;
+    background: linear-gradient(135deg, var(--deep-brown), var(--black));
+  }
+  .booking-wrap {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 5rem; align-items: start;
+  }
+  .booking-info .section-title { margin-bottom: 2rem; }
+  .booking-info p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: rgba(232,213,160,0.65);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .booking-contact a {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.75rem;
+    color: var(--gold);
+    text-decoration: none;
+    margin-bottom: 1rem;
+    transition: opacity 0.3s;
+  }
+  .booking-contact a:hover { opacity: 0.75; }
+  .booking-form {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    padding: 2.5rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: rgba(201,168,76,0.6);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--glass-border);
+    color: #e8d5a0;
+    padding: 0.75rem 1rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    outline: none;
+    transition: border-color 0.3s;
+    cursor: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.04);
+  }
+  .form-group select option { background: var(--deep-brown); }
+  .form-group textarea { resize: none; height: 80px; }
+  .form-submit {
+    width: 100%;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    border: none;
+    padding: 1rem;
+    cursor: none;
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* Location */
+  #location {
+    padding: 8rem 4rem;
+    background: var(--black);
+  }
+  .location-wrap {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.5fr;
+    gap: 5rem; align-items: start;
+  }
+  .location-map {
+    aspect-ratio: 16/10;
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+  }
+  .location-map iframe { width: 100%; height: 100%; border: none; filter: brightness(0.7) contrast(1.1) saturate(0.5) sepia(0.3); }
+  .location-info { }
+  .info-block { margin-bottom: 2rem; }
+  .info-block-label { font-size: 0.6rem; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.6rem; display: block; }
+  .info-block p { font-size: 0.82rem; color: rgba(232,213,160,0.7); line-height: 1.8; }
+  .hours-row { display: flex; justify-content: space-between; font-size: 0.78rem; color: rgba(232,213,160,0.65); padding: 0.4rem 0; border-bottom: 1px solid rgba(201,168,76,0.08); }
+  .hours-row:last-child { border-bottom: none; }
+  .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+  .social-link {
+    width: 38px; height: 38px;
+    border: 1px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    color: var(--gold);
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .social-link:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+  .cta-call {
+    display: flex; align-items: center; gap: 1rem;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid var(--glass-border);
+    padding: 1rem 1.5rem;
+    margin-top: 1.5rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .cta-call:hover { border-color: var(--gold); background: rgba(201,168,76,0.12); }
+  .cta-call-text { font-family: 'Cinzel', serif; font-size: 0.75rem; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; }
+  .cta-call-num { font-size: 0.7rem; color: rgba(201,168,76,0.6); margin-top: 2px; }
+
+  /* Reviews */
+  #reviews {
+    padding: 8rem 4rem;
+    background: linear-gradient(to bottom, var(--deep-brown), var(--black));
+  }
+  .reviews-header { text-align: center; margin-bottom: 4rem; }
+  .reviews-track-wrap { overflow: hidden; }
+  .reviews-track {
+    display: flex; gap: 1.5rem;
+    animation: reviewScroll 30s linear infinite;
+    width: max-content;
+  }
+  .reviews-track:hover { animation-play-state: paused; }
+  @keyframes reviewScroll { to { transform: translateX(-50%); } }
+  .review-card {
+    min-width: 320px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    padding: 2rem;
+    flex-shrink: 0;
+    transition: border-color 0.3s;
+    cursor: none;
+  }
+  .review-card:hover { border-color: rgba(201,168,76,0.4); }
+  .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 0.15em; }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(232,213,160,0.8);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .review-author { font-size: 0.65rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+
+  /* Footer */
+  footer {
+    background: var(--charcoal);
+    border-top: 1px solid var(--glass-border);
+    padding: 5rem 4rem 2rem;
+  }
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 4rem; margin-bottom: 4rem;
+  }
+  .footer-brand-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .footer-brand-tag { font-size: 0.6rem; letter-spacing: 0.35em; color: rgba(201,168,76,0.5); display: block; margin-bottom: 1.2rem; }
+  .footer-about { font-size: 0.75rem; color: rgba(232,213,160,0.5); line-height: 1.8; }
+  .footer-col h4 { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 1.5rem; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.6rem; }
+  .footer-links a { font-size: 0.72rem; color: rgba(232,213,160,0.5); text-decoration: none; transition: color 0.3s; letter-spacing: 0.05em; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-hours p { font-size: 0.72rem; color: rgba(232,213,160,0.5); margin-bottom: 0.4rem; }
+  .footer-hours strong { color: rgba(201,168,76,0.7); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 2rem;
+  }
+  .footer-copy { font-size: 0.62rem; color: rgba(232,213,160,0.3); letter-spacing: 0.1em; }
+  .footer-social { display: flex; gap: 1rem; }
+  .footer-social a { font-size: 0.62rem; color: rgba(201,168,76,0.5); text-decoration: none; transition: color 0.3s; cursor: none; }
+  .footer-social a:hover { color: var(--gold); }
+
+  /* Floating WA */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: #25d366;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 500;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+    animation: waPulse 2s ease infinite;
+    cursor: none;
+  }
+  @keyframes waPulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.35)} 50%{box-shadow:0 4px 40px rgba(37,211,102,0.6)} }
+  .wa-float svg { width: 26px; fill: white; }
+
+  /* Success popup */
+  #success-popup {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 2000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  #success-popup.show { opacity: 1; pointer-events: auto; }
+  .popup-box {
+    background: var(--deep-brown);
+    border: 1px solid var(--gold);
+    padding: 3rem;
+    text-align: center;
+    max-width: 380px;
+    transform: scale(0.9);
+    transition: transform 0.4s;
+  }
+  #success-popup.show .popup-box { transform: scale(1); }
+  .popup-box h3 { font-family: 'Cinzel', serif; color: var(--gold); margin-bottom: 1rem; }
+  .popup-box p { font-size: 0.82rem; color: rgba(232,213,160,0.7); line-height: 1.7; margin-bottom: 1.5rem; }
+  .popup-close { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--black); background: var(--gold); border: none; padding: 0.6rem 1.5rem; cursor: none; }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav.scrolled { padding: 0.7rem 1.5rem; }
+    .nav-links, .nav-book { display: none; }
+    .hamburger { display: flex; }
+    #hero { height: 100svh; }
+    .about-grid, .booking-wrap, .location-wrap { grid-template-columns: 1fr; gap: 3rem; }
+    .about-image-wrap { max-height: 380px; }
+    .about-img-overlay { display: none; }
+    .about-text { padding-left: 0; }
+    .gallery-grid { columns: 2; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    section { padding: 5rem 1.5rem !important; }
+    #about, #menu, #gallery, #experiences, #booking, #location, #reviews { padding: 5rem 1.5rem; }
+    footer { padding: 4rem 1.5rem 2rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .exp-grid { grid-template-columns: repeat(2,1fr); }
+  }
+  @media (max-width: 480px) {
+    .gallery-grid { columns: 1; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: repeat(3,1fr); }
+    .exp-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Mobile Nav */
+  .mobile-nav {
+    position: fixed; inset: 0;
+    background: rgba(10,8,4,0.97);
+    z-index: 999;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2rem;
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(.165,.84,.44,1);
+  }
+  .mobile-nav.open { transform: translateX(0); }
+  .mobile-nav a {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    color: rgba(232,213,160,0.8);
+    text-decoration: none;
+    letter-spacing: 0.2em;
+    transition: color 0.3s;
+  }
+  .mobile-nav a:hover { color: var(--gold); }
+  .mobile-nav-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--gold); font-size: 1.5rem; cursor: none; }
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-text">CAFE PARADISE</div>
+  <div class="loader-line"></div>
+</div>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#menu" onclick="closeMobileNav()">Menu</a>
+  <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
+  <a href="#booking" onclick="closeMobileNav()">Reservations</a>
+  <a href="#reviews" onclick="closeMobileNav()">Reviews</a>
+  <a href="#location" onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Cafe Paradise <span>Solapur, Maharashtra</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#booking">Reservations</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-book">Book Table</a>
+  <button class="hamburger" id="hamburger" onclick="openMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Est. Solapur, Maharashtra</div>
+    <h1 class="hero-title">Welcome to<br><em>Cafe Paradise</em></h1>
+    <p class="hero-sub">Where Taste Meets Luxury</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary"><span>Book a Table</span></a>
+      <a href="#menu" class="btn-secondary">Explore Menu</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal-left">
+      <div class="about-image-wrap">
+        <div class="about-corner"></div>
+        <img class="about-img-main" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=800&q=80" alt="Cafe Paradise Interior">
+        <div class="about-img-overlay"></div>
+      </div>
+    </div>
+    <div class="about-text reveal-right">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">A Sanctuary of<br><em>Culinary Excellence</em></h2>
+      <div class="gold-divider" style="margin:0 0 2rem"></div>
+      <p>Cafe Paradise is Solapur's most celebrated dining destination — a place where every dish tells a story and every visit becomes a cherished memory. Nestled in the heart of the city, we bring together the finest multi-cuisine offerings in an ambiance that blends warmth, elegance, and modern luxury.</p>
+      <p>From intimate family dinners to grand celebrations, our rooftop and open-air spaces transform every occasion into something extraordinary. We believe that great food is not just nourishment — it is an experience, a feeling, a moment in time.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Happy Guests Daily</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">7+</span>
+          <span class="stat-label">Cuisine Styles</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4.8★</span>
+          <span class="stat-label">Google Rating</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Menu -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <span class="section-label">Our Offerings</span>
+    <h2 class="section-title">Signature <em>Menu</em></h2>
+    <div class="gold-divider"></div>
+  </div>
+  <div class="menu-tabs reveal">
+    <button class="tab-btn active" onclick="filterMenu('all',this)">All</button>
+    <button class="tab-btn" onclick="filterMenu('starters',this)">Starters</button>
+    <button class="tab-btn" onclick="filterMenu('bbq',this)">BBQ & Kebabs</button>
+    <button class="tab-btn" onclick="filterMenu('pizza',this)">Pizza & Pasta</button>
+    <button class="tab-btn" onclick="filterMenu('chinese',this)">Chinese</button>
+    <button class="tab-btn" onclick="filterMenu('mocktail',this)">Mocktails</button>
+    <button class="tab-btn" onclick="filterMenu('dessert',this)">Desserts</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <!-- Cards injected by JS -->
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <span class="section-label">Visual Journey</span>
+    <h2 class="section-title">Life at <em>Paradise</em></h2>
+    <div class="gold-divider"></div>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Fine Dining"><div class="gallery-overlay"><span>Fine Dining</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Chef's Table"><div class="gallery-overlay"><span>Chef's Table</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Signature Dish"><div class="gallery-overlay"><span>Signature Dish</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Ambiance"><div class="gallery-overlay"><span>Ambiance</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?w=600&q=80" alt="Cocktails"><div class="gallery-overlay"><span>Mocktails</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?w=600&q=80" alt="Desserts"><div class="gallery-overlay"><span>Desserts</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&q=80" alt="Rooftop"><div class="gallery-overlay"><span>Rooftop View</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Food Plating"><div class="gallery-overlay"><span>Artful Plating</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80" alt="Burger"><div class="gallery-overlay"><span>Signature Burger</span></div></div>
+  </div>
+</section>
+
+<!-- Experiences -->
+<section id="experiences">
+  <div class="exp-header reveal">
+    <span class="section-label">Moments We Craft</span>
+    <h2 class="section-title">Curated <em>Experiences</em></h2>
+    <div class="gold-divider"></div>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card reveal" style="transition-delay:0.1s">
+      <span class="exp-icon">👨‍👩‍👧‍👦</span>
+      <div class="exp-title">Family Dining</div>
+      <p class="exp-desc">Warm, spacious settings designed for families to share laughter and unforgettable meals together.</p>
+    </div>
+    <div class="exp-card reveal" style="transition-delay:0.2s">
+      <span class="exp-icon">🕯️</span>
+      <div class="exp-title">Romantic Dinner</div>
+      <p class="exp-desc">Candlelit tables, soft ambiance, and a menu crafted for two — an evening to remember always.</p>
+    </div>
+    <div class="exp-card reveal" style="transition-delay:0.3s">
+      <span class="exp-icon">🎂</span>
+      <div class="exp-title">Celebrations</div>
+      <p class="exp-desc">Birthdays and anniversaries made magical with personalized setups and our special celebration menu.</p>
+    </div>
+    <div class="exp-card reveal" style="transition-delay:0.4s">
+      <span class="exp-icon">🌆</span>
+      <div class="exp-title">Rooftop Experience</div>
+      <p class="exp-desc">Open-air dining under the stars with panoramic city views — the crown jewel of Cafe Paradise.</p>
+    </div>
+    <div class="exp-card reveal" style="transition-delay:0.5s">
+      <span class="exp-icon">🫂</span>
+      <div class="exp-title">Friends Hangout</div>
+      <p class="exp-desc">Lively vibes, sharing platters, and the best mocktails in Solapur — your squad's new favourite spot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Booking -->
+<section id="booking">
+  <div class="booking-wrap">
+    <div class="reveal-left">
+      <span class="section-label">Reserve Your Seat</span>
+      <h2 class="section-title">Luxury Dining<br><em>Awaits You</em></h2>
+      <div class="gold-divider" style="margin:0 0 2rem"></div>
+      <p class="booking-info p">Secure your table at Cafe Paradise and let us craft an evening that exceeds every expectation. Walk-ins welcome, reservations preferred.</p>
+      <div class="booking-contact">
+        <a href="tel:+91077569 35656">📞 &nbsp;Call to Reserve</a>
+        <a href="https://wa.me/91077569 35656" target="_blank">💬 &nbsp;WhatsApp Us</a>
+        <a href="mailto:info@cafeparadise.in">✉️ &nbsp;info@cafeparadise.in</a>
+      </div>
+    </div>
+    <div class="booking-form reveal-right">
+      <div class="form-row">
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 00000 00000"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Date</label><input type="date"></div>
+        <div class="form-group"><label>Time</label><input type="time"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Guests</label>
+          <select>
+            <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option>
+            <option>4 Guests</option><option>5-8 Guests</option><option>8+ Guests</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Occasion</label>
+          <select>
+            <option>Regular Dining</option><option>Birthday</option><option>Anniversary</option>
+            <option>Business Meal</option><option>Date Night</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Special Requests</label><textarea placeholder="Dietary needs, allergies, special setup…"></textarea></div>
+      <button class="form-submit" onclick="submitBooking()">Reserve My Table →</button>
+    </div>
+  </div>
+</section>
+
+<!-- Location -->
+<section id="location">
+  <div class="location-wrap">
+    <div class="reveal">
+      <div class="location-map">
+        <iframe
+          src="https://maps.google.com/maps?q=Gat+no+127,+2b/2b,+Vijapur+Rd,+Solapur,+Maharashtra+413004&output=embed"
+          allowfullscreen loading="lazy">
+        </iframe>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <span class="section-label">Find Us</span>
+      <h2 class="section-title">Visit <em>Paradise</em></h2>
+      <div class="gold-divider" style="margin:0 0 2rem"></div>
+      <div class="info-block">
+        <span class="info-block-label">Address</span>
+        <p>Gat no 127, 2b/2b, Vijapur Rd,<br>Opposite Takalikar Mangalkaryalay,<br>Jule, Solapur, Maharashtra 413004</p>
+      </div>
+      <div class="info-block">
+        <span class="info-block-label">Opening Hours</span>
+        <div class="hours-row"><span>Mon – Thu</span><span>11:00 AM – 11:30 PM</span></div>
+        <div class="hours-row"><span>Fri – Sat</span><span>11:00 AM – 12:30 AM</span></div>
+        <div class="hours-row"><span>Sunday</span><span>10:00 AM – 11:30 PM</span></div>
+      </div>
+      <a href="tel:+91077569 35656" class="cta-call">
+        <span style="font-size:1.3rem">📞</span>
+        <div>
+          <div class="cta-call-text">Call Now</div>
+          <div class="cta-call-num">+91 077569 35656</div>
+        </div>
+      </a>
+      <div class="social-links">
+        <a href="#" class="social-link">IG</a>
+        <a href="#" class="social-link">FB</a>
+        <a href="https://wa.me/077569 35656" class="social-link">WA</a>
+        <a href="#" class="social-link">G</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <span class="section-label">What Guests Say</span>
+    <h2 class="section-title">Stories of <em>Paradise</em></h2>
+    <div class="gold-divider"></div>
+  </div>
+  <div class="reviews-track-wrap">
+    <div class="reviews-track" id="reviewsTrack">
+      <!-- doubled for seamless scroll -->
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-brand-name">Cafe Paradise</span>
+      <span class="footer-brand-tag">Solapur, Maharashtra</span>
+      <p class="footer-about">A sanctuary of flavour, warmth, and luxury dining in the heart of Solapur. Every visit is a memory crafted with care.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#booking">Reservations</a></li>
+        <li><a href="#location">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Experiences</h4>
+      <ul class="footer-links">
+        <li><a href="#">Family Dining</a></li>
+        <li><a href="#">Rooftop Dining</a></li>
+        <li><a href="#">Private Events</a></li>
+        <li><a href="#">Birthday Packages</a></li>
+        <li><a href="#">Corporate Meals</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-hours">
+      <h4>Hours</h4>
+      <p><strong>Mon – Thu</strong><br>11:00 AM – 11:30 PM</p>
+      <br>
+      <p><strong>Fri – Sat</strong><br>11:00 AM – 12:30 AM</p>
+      <br>
+      <p><strong>Sunday</strong><br>10:00 AM – 11:30 PM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Cafe Paradise, Solapur. All rights reserved.</span>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/918888888888" class="wa-float" target="_blank">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- Success Popup -->
+<div id="success-popup">
+  <div class="popup-box">
+    <h3>Reservation Received ✦</h3>
+    <p>Thank you for choosing Cafe Paradise. Our team will confirm your booking via WhatsApp or call shortly. We look forward to welcoming you.</p>
+    <button class="popup-close" onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+// ── Loader ──
+window.addEventListener('load', () => {
+  setTimeout(() => { document.getElementById('loader').classList.add('hidden'); }, 2200);
+});
+
+// ── Cursor ──
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cursor.style.transform = `translate(${e.clientX - 6}px, ${e.clientY - 6}px)`;
+  ring.style.transform   = `translate(${e.clientX - 18}px, ${e.clientY - 18}px)`;
+});
+
+// ── Particles ──
+const pc = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.cssText = `left:${Math.random()*100}%;--dur:${6+Math.random()*12}s;--delay:${Math.random()*10}s`;
+  pc.appendChild(p);
+}
+
+// ── Navbar scroll ──
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Mobile nav ──
+function openMobileNav()  { document.getElementById('mobileNav').classList.add('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+// ── Reveal on scroll ──
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// ── Menu data ──
+const menuItems = [
+  { cat: 'starters', name: 'Crispy Corn Chaat', desc: 'Golden fried sweet corn tossed with spicy masalas and tangy chutneys', price: '₹149', img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400&q=80', tag: 'Popular' },
+  { cat: 'bbq', name: 'Seekh Kebab Platter', desc: 'Spiced minced meat skewers grilled over open charcoal flame', price: '₹299', img: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80', tag: 'Chef\'s Pick' },
+  { cat: 'pizza', name: 'Paradise Special Pizza', desc: 'House sauce, triple cheese, roasted veggies and aromatic herbs', price: '₹349', img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80', tag: 'Best Seller' },
+  { cat: 'starters', name: 'Paneer Tikka', desc: 'Marinated cottage cheese grilled in the tandoor with mint chutney', price: '₹199', img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80', tag: 'Veg' },
+  { cat: 'chinese', name: 'Wok-Tossed Noodles', desc: 'Hakka noodles stir-fried with vegetables and our secret house sauce', price: '₹189', img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&q=80', tag: 'Favourite' },
+  { cat: 'mocktail', name: 'Mango Paradise Cooler', desc: 'Fresh Alphonso mango, mint, lime and sparkling water — pure bliss', price: '₹129', img: 'https://images.unsplash.com/photo-1543253687-c931c8e01820?w=400&q=80', tag: 'Signature' },
+  { cat: 'dessert', name: 'Belgian Chocolate Lava', desc: 'Warm dark chocolate fondant with vanilla gelato and gold dust', price: '₹199', img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=80', tag: 'Must Try' },
+  { cat: 'bbq', name: 'Paradise Mixed Grill', desc: 'Assorted BBQ platter — chicken, mutton, and paneer with house rub', price: '₹499', img: 'https://images.unsplash.com/photo-1558030006-450675393462?w=400&q=80', tag: 'For 2' },
+  { cat: 'pizza', name: 'Pasta Arrabbiata', desc: 'Penne in fiery tomato-chilli sauce, finished with fresh basil and parmesan', price: '₹229', img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=80', tag: 'Veg' },
+];
+
+let currentCat = 'all';
+function renderMenu(cat) {
+  const grid = document.getElementById('menuGrid');
+  const items = cat === 'all' ? menuItems : menuItems.filter(m => m.cat === cat);
+  grid.innerHTML = items.map(m => `
+    <div class="menu-card reveal">
+      <div class="menu-card-img">
+        <img src="${m.img}" alt="${m.name}" loading="lazy">
+        <div class="menu-card-glow"></div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">${m.name}</div>
+        <div class="menu-card-desc">${m.desc}</div>
+        <div class="menu-card-footer">
+          <span class="menu-price">${m.price}</span>
+          <span class="menu-tag">${m.tag}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.menu-card').forEach(el => observer.observe(el));
+}
+function filterMenu(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(cat);
+}
+renderMenu('all');
+
+// ── Reviews ──
+const reviews = [
+  { text: '"Amazing ambiance — felt like stepping into a luxury resort right here in Solapur!"', author: 'Priya S.' },
+  { text: '"The seekh kebabs are absolutely divine. Best BBQ experience in the city without a doubt."', author: 'Rahul M.' },
+  { text: '"Beautiful rooftop vibe. Perfect date night spot. The mocktails are stunning too."', author: 'Sneha K.' },
+  { text: '"Brought my whole family for a birthday dinner — they handled everything perfectly."', author: 'Vikram P.' },
+  { text: '"The presentation of every dish is like Instagram-worthy art. Taste matches the beauty!"', author: 'Ananya D.' },
+  { text: '"Solapur finally has a café that matches the big city energy. Absolutely love this place!"', author: 'Rohan T.' },
+];
+const doubled = [...reviews, ...reviews];
+const track = document.getElementById('reviewsTrack');
+track.innerHTML = doubled.map(r => `
+  <div class="review-card">
+    <div class="stars">★★★★★</div>
+    <div class="review-text">${r.text}</div>
+    <div class="review-author">— ${r.author}</div>
+  </div>
+`).join('');
+
+// ── Booking ──
+function submitBooking() {
+  document.getElementById('success-popup').classList.add('show');
+}
+function closePopup() {
+  document.getElementById('success-popup').classList.remove('show');
+}
+</script>
+</body>
+</html>
